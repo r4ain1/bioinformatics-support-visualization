@@ -1,0 +1,15 @@
+task_type: olink
+input_files:
+  expression: data/expression.csv
+  metadata: data/metadata.csv
+parameters:
+  group_order:
+  - Treatment
+  - Control
+  features:
+  - CXCL10
+  - IL6
+  - TNFSF11
+  - CD274
+  - SLAMF1
+  - IL13

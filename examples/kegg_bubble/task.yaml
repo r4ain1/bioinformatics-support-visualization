@@ -1,0 +1,5 @@
+task_type: kegg_bubble
+input_file: data/pathways.csv
+parameters:
+  rank_by: p_adjust
+  top_n: 20

@@ -1,0 +1,9 @@
+task_type: kmeans_trend
+input_file: data/trends.csv
+parameters:
+  group_order:
+  - T0
+  - T1
+  - T2
+  - T3
+  - T4

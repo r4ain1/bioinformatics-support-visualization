@@ -1,0 +1,9 @@
+task_type: mfuzz_enrichment
+input_files:
+  trend: data/trend.csv
+  gene_sets: data/gene_sets.csv
+  background: data/background.csv
+parameters:
+  membership_threshold: 0.5
+  species: synthetic
+  database: local_example

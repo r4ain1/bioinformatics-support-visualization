@@ -1,0 +1,6 @@
+task_type: volcano_label
+input_file: data/results.csv
+parameters:
+  labels:
+  - Gene010
+  - Gene020
