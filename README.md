@@ -4,6 +4,60 @@
 
 示例数据全部为合成数据，不包含真实项目数据。
 
+## Install in Codex
+
+### Windows PowerShell
+
+```powershell
+$skillRoot = if ($env:CODEX_HOME) { Join-Path $env:CODEX_HOME "skills" } else { Join-Path $HOME ".codex\skills" }
+New-Item -ItemType Directory -Force (Split-Path (Join-Path $skillRoot "bioinformatics-support-visualization")) | Out-Null
+git clone https://github.com/r4ain1/bioinformatics-support-visualization.git (Join-Path $skillRoot "bioinformatics-support-visualization")
+python -m pip install -r (Join-Path $skillRoot "bioinformatics-support-visualization\requirements.txt")
+```
+
+### macOS / Linux
+
+```bash
+SKILL_ROOT="${CODEX_HOME:-$HOME/.codex}/skills"
+git clone https://github.com/r4ain1/bioinformatics-support-visualization.git "$SKILL_ROOT/bioinformatics-support-visualization"
+python3 -m pip install -r "$SKILL_ROOT/bioinformatics-support-visualization/requirements.txt"
+```
+
+安装后重新打开 Codex，或新建一个任务，让 Codex 重新加载本地 Skills。
+
+## Codex prompt
+
+将标准化任务放在工作目录中：
+
+```text
+input/
+├── task.yaml
+└── data/
+```
+
+然后在 Codex 中发送以下提示词：
+
+```text
+请使用 bioinformatics-support-visualization Skill。
+读取当前工作目录的 input/task.yaml 和 input/data/，先按 references/input-schema.md 校验输入，再执行任务。
+请将所有结果写入 output/，包括 PNG/PDF 图形、结果表、parameters.yaml 和 run_log.json。
+如果缺少字段、参数或文件，请停止执行并生成清晰的 validation_report，不要根据文件名或列名前缀猜测科学含义。
+完成后简要说明任务类型、生成的文件和任何警告。
+```
+
+指定任务或参数时，可在提示词中补充：
+
+```text
+请使用当前 input/task.yaml 运行 volcano_label，并检查 output/ 中的图形和结果表是否生成。
+不要修改原始 input 数据。
+```
+
+也可以直接在仓库目录中运行：
+
+```powershell
+python scripts/runner.py input/task.yaml --root input --output output
+```
+
 ## Quick start
 
 ```powershell
