@@ -26,7 +26,8 @@ class InteractiveContractTests(unittest.TestCase):
         self.assertIn("Do not read `requirement.txt`", reference)
 
     def test_readme_contains_interactive_prompt(self):
-        self.assertIn("先让我选择任务类型", self.readme)
+        self.assertIn("Minimal prompt", self.readme)
+        self.assertIn("select a task type", self.readme)
 
 
 if __name__ == "__main__":

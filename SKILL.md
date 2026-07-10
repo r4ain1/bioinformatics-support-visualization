@@ -5,7 +5,7 @@ description: Generate reproducible bioinformatics visualizations and result pack
 
 # Bioinformatics Support Visualization
 
-Use this skill when a user wants a bioinformatics visualization generated from Excel/CSV inputs. Prefer the interactive workflow below; keep `task.yaml` for batch or already-specified runs.
+Use this skill when a user provides Excel/CSV inputs and wants a bioinformatics visualization. Treat the attached/provided `input` as sufficient invocation context: do not require a long prompt or a `requirement.txt` file. Prefer the interactive workflow below; keep `task.yaml` for batch or already-specified runs.
 
 ## Interactive workflow
 

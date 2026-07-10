@@ -6,24 +6,17 @@
 
 ## Interactive use in Codex
 
-不需要手写 `task.yaml`。把 Excel/CSV 放在工作目录后，在 Codex 中发送：
+只需要提供 `input/`，然后调用这个 Skill；不需要手写 `task.yaml`，也不需要填写长提示词。
+
+### Minimal prompt
 
 ```text
-请使用 bioinformatics-support-visualization Skill。
-先让我选择任务类型（olink、kegg_bubble、volcano_label、kmeans_trend、mfuzz_enrichment），
-再根据任务类型逐项询问所需参数。不要读取 requirement.txt，也不要猜测统计规则。
-请先汇总最终规则并等待我确认，确认后再生成 output/。
+请使用这个 Skill 处理我提供的 input，先让我 select a task type，然后逐项询问参数。
 ```
 
-Skill 会根据你选择的任务继续提问。例如选择 `volcano_label` 后，会询问：
+如果是通过 `$bioinformatics-support-visualization` 直接调用，甚至不需要额外提示词。Skill 会自动让你选择任务类型，再根据选择继续提问，最后汇总规则并等待确认。
 
-- 标注哪些指标
-- 使用原始 P 值还是校正 P 值
-- 是否沿用输入表已有的 `Class`
-- Fold change 阈值
-- 输出格式和目录
-
-确认后，Skill 才会执行并生成图形、结果表、参数和运行日志。完整问题清单见 [references/interactive-questions.md](references/interactive-questions.md)。
+完整问题清单见 [references/interactive-questions.md](references/interactive-questions.md)。
 
 ## Install in Codex
 
@@ -46,34 +39,9 @@ python3 -m pip install -r "$SKILL_ROOT/bioinformatics-support-visualization/requ
 
 安装后重新打开 Codex，或新建一个任务，让 Codex 重新加载本地 Skills。
 
-## Codex prompt
+## Direct batch execution
 
-将标准化任务放在工作目录中：
-
-```text
-input/
-├── task.yaml
-└── data/
-```
-
-然后在 Codex 中发送以下提示词：
-
-```text
-请使用 bioinformatics-support-visualization Skill。
-读取当前工作目录的 input/task.yaml 和 input/data/，先按 references/input-schema.md 校验输入，再执行任务。
-请将所有结果写入 output/，包括 PNG/PDF 图形、结果表、parameters.yaml 和 run_log.json。
-如果缺少字段、参数或文件，请停止执行并生成清晰的 validation_report，不要根据文件名或列名前缀猜测科学含义。
-完成后简要说明任务类型、生成的文件和任何警告。
-```
-
-指定任务或参数时，可在提示词中补充：
-
-```text
-请使用当前 input/task.yaml 运行 volcano_label，并检查 output/ 中的图形和结果表是否生成。
-不要修改原始 input 数据。
-```
-
-也可以直接在仓库目录中运行：
+如果已经有完整的 `task.yaml`，也可以直接在仓库目录中运行：
 
 ```powershell
 python scripts/runner.py input/task.yaml --root input --output output
