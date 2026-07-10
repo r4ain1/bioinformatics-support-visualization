@@ -77,6 +77,10 @@ python scripts/generate_examples.py examples
 - `parameters.yaml`：实际使用的参数
 - `run_log.json`：状态、输入 SHA-256、运行环境和警告
 
+## Visual quality
+
+All five task types use a unified publication-style theme: readable font fallbacks, white background, color-blind-friendly semantic colors, 300-DPI PNG, vector PDF, wrapped long labels, and collision-aware annotations. Volcano plots also include display-only guide lines at `log2FC = -1`, `+1`, and `P value = 0.05`; these lines do not override an existing `Class` column. Full rules are documented in [references/visual-style.md](references/visual-style.md).
+
 ## Public-data policy
 
 不要提交患者/样本身份信息、内部项目名称、绝对路径、未授权实验数据或带有本地元数据的图形。公开示例应使用合成数据或经过正式审查的授权数据。

@@ -24,7 +24,7 @@ Metadata columns: `sample`, `group`. Each sample must occur once and exactly two
 
 ## Volcano label
 
-`input_file` must contain `feature`, `log2_fc`, `pvalue`, and `p_adjust`. Set `parameters.labels` explicitly when labels are required.
+`input_file` must contain `feature`, `log2_fc`, `pvalue`, and `p_adjust`. Set `parameters.labels_per_class` and `parameters.label_rank_by` when labels are required. To preserve a source classification, set `parameters.classification_source: existing` and map `parameters.class_column` to the existing class field; this does not trigger threshold-based reclassification.
 
 ## K-Means trend
 
