@@ -8,6 +8,7 @@ The agent asks these questions in Codex after inspecting candidate input files. 
 2. Which input file(s) should I use when more than one candidate exists?
 3. Where should I write `output/`? Default to a sibling `output/` directory beside the selected input folder.
 4. Which output formats are needed: PNG, PDF, or both? Default to both.
+5. Use the public publication visual theme by default? This includes readable fonts, semantic colors, collision-aware labels, 300-DPI PNG, vector PDF, and display-only scientific guide lines where applicable.
 
 Before execution, summarize all answers and ask: “以上规则是否确认？确认后我才生成 output。”
 
@@ -38,9 +39,10 @@ Ask for:
 
 - differential result file;
 - feature/gene, log2 fold-change, raw p-value, and adjusted p-value fields;
-- feature(s) to label;
+- label rule: explicit feature list, or the top N within Up and Down ranked by raw/adjusted p-value;
 - whether to use the existing `Class` column exactly as provided, or recompute classes;
 - if recomputing: raw or adjusted p-value, p-value threshold, and absolute log2 fold-change threshold;
+- whether to display guide lines; default is `P value = 0.05` and `log2FC = -1/+1`, and these lines never change an existing `Class` column;
 - output formats and destination.
 
 Never silently replace an existing `Class` rule. If the user wants to reproduce an earlier figure, ask for the original rule explicitly.

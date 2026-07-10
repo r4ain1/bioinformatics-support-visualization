@@ -17,6 +17,10 @@ Use this skill when a user provides Excel/CSV inputs and wants a bioinformatics 
 6. After confirmation, construct the resolved task configuration internally or in a temporary file, run the bundled executor, and write the resolved parameters to `output/parameters.yaml`. Do not modify original input data.
 7. Inspect the generated figures and tables, then report output paths, warnings, and any scientific assumptions.
 
+## Visual quality contract
+
+All task types use the public publication theme in [references/visual-style.md](references/visual-style.md). Apply it automatically and inspect PNG/PDF output for clipping, unreadable text, label collisions, missing guide lines, and excessive whitespace before reporting completion. For volcano plots, display-only guide lines at `log2FC = -1`, `+1`, and `P value = 0.05` are enabled by default and must not be used to override an existing `Class` column.
+
 ## Batch workflow
 
 When the user supplies a complete `task.yaml`, validate it against [references/input-schema.md](references/input-schema.md), apply defaults from [references/parameters.md](references/parameters.md), and run:

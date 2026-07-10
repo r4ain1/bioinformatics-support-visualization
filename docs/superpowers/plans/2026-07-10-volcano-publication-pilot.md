@@ -212,7 +212,7 @@ git commit -m "feat: render publication-style volcano plots"
 ### Task 4: Generate the private acceptance pilot
 
 **Files:**
-- Create locally only: `D:/华为家庭存储/001_Work/018AI/2026-05-29AI自动化/2026-06-30技术支持场景/output_publication_test/`
+- Create locally only: `<private local output directory>/output_publication_test/`
 - Do not add the private workbook, generated figures, or private parameters to Git.
 
 - [ ] **Step 1: Build a temporary resolved task**

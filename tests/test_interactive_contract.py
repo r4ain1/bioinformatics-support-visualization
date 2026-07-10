@@ -29,6 +29,13 @@ class InteractiveContractTests(unittest.TestCase):
         self.assertIn("Minimal prompt", self.readme)
         self.assertIn("select a task type", self.readme)
 
+    def test_skill_documents_visual_quality_contract(self):
+        visual = (ROOT / "references" / "visual-style.md").read_text(encoding="utf-8")
+        self.assertIn("300 DPI", visual)
+        self.assertIn("collision", visual)
+        self.assertIn("Display-only guide lines", visual)
+        self.assertIn("visual-style.md", self.skill)
+
 
 if __name__ == "__main__":
     unittest.main()
