@@ -1,4 +1,4 @@
 interface:
   display_name: Bioinformatics Support Visualization
   short_description: Reproducible bioinformatics plots from task inputs
-  default_prompt: Use this skill to turn task.yaml and data files into validated plots, result tables, parameters, and run logs.
+  default_prompt: Use this skill to ask me which bioinformatics task to run, collect task-specific parameters interactively, confirm the resolved rules, and generate validated plots, result tables, parameters, and run logs.

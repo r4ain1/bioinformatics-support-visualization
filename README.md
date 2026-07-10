@@ -4,6 +4,27 @@
 
 示例数据全部为合成数据，不包含真实项目数据。
 
+## Interactive use in Codex
+
+不需要手写 `task.yaml`。把 Excel/CSV 放在工作目录后，在 Codex 中发送：
+
+```text
+请使用 bioinformatics-support-visualization Skill。
+先让我选择任务类型（olink、kegg_bubble、volcano_label、kmeans_trend、mfuzz_enrichment），
+再根据任务类型逐项询问所需参数。不要读取 requirement.txt，也不要猜测统计规则。
+请先汇总最终规则并等待我确认，确认后再生成 output/。
+```
+
+Skill 会根据你选择的任务继续提问。例如选择 `volcano_label` 后，会询问：
+
+- 标注哪些指标
+- 使用原始 P 值还是校正 P 值
+- 是否沿用输入表已有的 `Class`
+- Fold change 阈值
+- 输出格式和目录
+
+确认后，Skill 才会执行并生成图形、结果表、参数和运行日志。完整问题清单见 [references/interactive-questions.md](references/interactive-questions.md)。
+
 ## Install in Codex
 
 ### Windows PowerShell
